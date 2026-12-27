@@ -11,7 +11,7 @@ How the engineering skills should consume this repo's domain documentation when 
 - **The ADRs**, flat in `docs/` as `docs/adr-NNNN-<title>.md`. Read the ones that touch the area you're
   about to work in.
 
-If any of these files don't exist, **proceed silently**. Don't flag their absence; don't suggest creating them upfront. The `/domain-modeling` skill (reached via `/grill-with-docs` and `/improve-codebase-architecture`) creates them lazily when terms or decisions actually get resolved. Today this repo has no `GLOSSARY.md` yet.
+If any of these files don't exist, **proceed silently**. Don't flag their absence; don't suggest creating them upfront. The `/domain-modeling` skill (reached via `/grill-with-docs` and `/improve-codebase-architecture`) creates them lazily when terms or decisions actually get resolved. This repo now has a `GLOSSARY.md`; there is no `GLOSSARY-MAP.md` yet.
 
 ## File structure
 
@@ -19,12 +19,14 @@ This is a single-context repo:
 
 ```
 /
-├── GLOSSARY.md                                   ← created lazily
+├── GLOSSARY.md
 ├── docs/
 │   ├── adr-0001-do-write-coordinator-d1-ceiling.md
 │   ├── adr-0002-canonical-sources.md
 │   ├── adr-0003-bank-feed-cdr-access.md
-│   └── adr-0004-life-situation-modules.md
+│   ├── adr-0004-life-situation-modules.md
+│   ├── adr-0005-tenant-data-handle.md
+│   └── adr-0006-income-supersession.md
 └── src/
 ```
 

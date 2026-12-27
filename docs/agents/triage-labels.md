@@ -11,6 +11,9 @@ actual label strings used in this repo's issue tracker.
 | `ready-for-human`          | `needs-decision`     | Requires owner sign-off — touches money/tax output or is net-new. **Never auto-closed** (see CLAUDE.md Issue hygiene). |
 | `wontfix`                  | `wontfix`            | Will not be actioned                     |
 
+**Not yet created in this repo's label list** (`gh label list`, 2026-12-27): `needs-triage`, `needs-info` — no
+issue carries either today. `ready-for-agent`, `needs-decision` and `wontfix` exist and are in use.
+
 These compose with the label families already in use here — `severity:{blocker,high,medium,low}`,
 `area:*`, `priority:{p1,p2,p3}`, `epic` — which are defined in CLAUDE.md's **Issue hygiene**
 section and remain authoritative for backlog management. Triage roles classify readiness; the

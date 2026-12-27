@@ -12,11 +12,12 @@ bank lines, income, assets/depreciation and documents; categorises with Claude; 
 a tax-position report. **General information only — never tax advice.**
 
 > Architecture note: the DO is a **write-coordinator**, D1 is the store **and the scale ceiling**
-> (the per-DO SQLite is declared but unused). See [`docs/adr-0001`](docs/adr-0001-do-write-coordinator-d1-ceiling.md).
+> (the per-DO SQLite holds alarm-trigger continuations only — `bankSyncContinue`/`categoriseContinue` —
+> no tenant data). See [`docs/adr-0001`](docs/adr-0001-do-write-coordinator-d1-ceiling.md).
 
 ## Commands
 - `npm run typecheck` — server (tsc). `npm --prefix web exec tsc -- --noEmit` — SPA.
-- `npm test` — full suite: unit goldens (`scripts/check-units.ts`), mobile shell, raw-colour guard (`scripts/check-no-raw-colors.ts` — SPA colours only via `design/tokens.mjs` roles), theme token test (`scripts/check-theme-contrast.ts` — every theme maps every role, legacy pinned for flag-OFF parity, WCAG AA in the Direction A themes), persona goldens, e2e journey, first-timer e2e (`scripts/e2e-first-timer.ts` — the 4-step journey with every journey flag ON + a byte-identical flag-OFF baseline; `UPDATE_SNAPSHOT=1` re-captures it), AU snapshot, statement reconciliation, schema drift. `npm run test:units` for just units.
+- `npm test` — full suite: unit goldens (`scripts/check-units.ts`), mobile shell, raw-colour guard (`scripts/check-no-raw-colors.ts` — SPA colours only via `design/tokens.mjs` roles), theme token test (`scripts/check-theme-contrast.ts` — every theme maps every role, legacy pinned for flag-OFF parity, WCAG AA in the Direction A themes), persona goldens, e2e journey, first-timer e2e (`scripts/e2e-first-timer.ts` — the 4-step journey with every journey flag ON + a byte-identical flag-OFF baseline; `UPDATE_SNAPSHOT=1` re-captures it), AU snapshot, statement reconciliation, schema drift, receipt storage (`scripts/check-receipt-storage.ts` — R2 gzip/byte-exact round-trip, missing-object handling). `npm run test:units` for just units.
 - `npm run eval` / `npm run eval:gate` — promptfoo categorisation eval (what `.github/workflows/evals.yml` runs).
 - `npm run qa:browser` — new-user browser QA (Chromium vs a local `wrangler dev` at 1280px + 390px, journey flags ON, AI stubbed, scratch D1; `--only=journeys,routes,legacy,personas`; what `.github/workflows/qa.yml` runs). Known defects live in `scripts/qa/known.ts`. `npm run qa:smoke-prod` — read-only (GET-only) smoke of `app.quillo.au`.
 - `npm run web:build` — build the SPA. `npm run deploy` (`npm run web:build && wrangler deploy --message "<short sha>" && npm run rulepack:push && npm run security:push-docs`) — build the SPA, deploy the Worker tagged with the commit, push the rule pack + security docs.
